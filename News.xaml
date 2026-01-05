@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselOdev3.News"
+             Title="Haberler"
+             BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#0f0f23}">
+
+    <RefreshView RefreshColor="#6C63FF" Refreshing="LoadNews" x:Name="refreshView">
+        <Grid RowDefinitions="Auto,*" RowSpacing="15" Padding="15">
+
+            <CollectionView x:Name="lstKategory" Grid.Row="0" SelectionChanged="lstKategory_SelectionChanged" SelectionMode="Single" HorizontalOptions="Center" HeightRequest="55">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="#6C63FF" Stroke="White" StrokeShape="RoundRectangle 20" StrokeThickness="2" Padding="15,10" HeightRequest="45">
+                            <Label Text="{Binding Baslik}" FontSize="14" TextColor="White" FontAttributes="Bold" VerticalOptions="Center"/>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <CollectionView x:Name="lstNews" Grid.Row="1" SelectionChanged="lstNews_SelectionChanged" SelectionMode="Single">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10">
+                        <Label Text="📰" FontSize="60"/>
+                        <Label Text="Haberler yükleniyor..." FontSize="16" TextColor="{AppThemeBinding Light=#666666, Dark=#9CA3AF}"/>
+                        <ActivityIndicator IsRunning="True" Color="#6C63FF"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame CornerRadius="16" Padding="0" HasShadow="True" BackgroundColor="{AppThemeBinding Light=White, Dark=#1a1a2e}">
+                            <Grid RowDefinitions="180,Auto,Auto">
+                                <Image Grid.Row="0" Source="{Binding enclosure.link}" Aspect="AspectFill"/>
+                                <VerticalStackLayout Grid.Row="1" Padding="15,15,15,5" Spacing="8">
+                                    <Label Text="{Binding title}" FontSize="16" FontAttributes="Bold" MaxLines="2" LineBreakMode="TailTruncation" TextColor="{AppThemeBinding Light=#333333, Dark=#F3F4F6}"/>
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="✍️" FontSize="12"/>
+                                        <Label Text="{Binding author}" FontSize="12" TextColor="{AppThemeBinding Light=#757575, Dark=#9CA3AF}"/>
+                                        <Label Text="•" TextColor="{AppThemeBinding Light=#BDBDBD, Dark=#6B7280}"/>
+                                        <Label Text="{Binding pubDate}" FontSize="12" TextColor="{AppThemeBinding Light=#757575, Dark=#9CA3AF}"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                                <Grid Grid.Row="2" Padding="15,5,15,15">
+                                    <Button Text="📤 Paylaş" BackgroundColor="#6C63FF" TextColor="White" FontSize="14" FontAttributes="Bold" CornerRadius="10" HeightRequest="40" HorizontalOptions="End" Clicked="OnShareClicked" CommandParameter="{Binding .}"/>
+                                </Grid>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </Grid>
+    </RefreshView>
+</ContentPage>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselOdev3.Home"
+             Title="Ana Sayfa"
+             BackgroundColor="{AppThemeBinding Light=#F2F2F7, Dark=#0f0f23}">
+
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="*" Padding="0,0,10,0">
+            <Label Grid.Column="0" Text="Ana Sayfa" FontSize="20" FontAttributes="Bold" TextColor="White" VerticalOptions="Center"/>
+        </Grid>
+    </Shell.TitleView>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+            <!-- Ödev Bilgisi -->
+            <Frame CornerRadius="15" Padding="20" Margin="0,20" HasShadow="True" 
+                   BackgroundColor="{AppThemeBinding Light=#E8F5E9, Dark=#1a3a1a}"
+                   BorderColor="{AppThemeBinding Light=#4CAF50, Dark=#66BB6A}">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="📌 BSM322 - Görsel Programlama"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="{AppThemeBinding Light=#2E7D32, Dark=#81C784}"/>
+                    <Label Text="ÖDEV - 3"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="{AppThemeBinding Light=#1B5E20, Dark=#A5D6A7}"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Profil Fotoğrafı -->
+            <Frame Padding="0"
+                   HeightRequest="280"
+                   WidthRequest="280"
+                   HasShadow="True"
+                   IsClippedToBounds="True"
+                   HorizontalOptions="Center"
+                   BorderColor="{AppThemeBinding Light=#6200EE, Dark=#BB86FC}"
+                   BackgroundColor="{AppThemeBinding Light=White, Dark=#1a1a2e}">
+                <Image Source="elif_ataseven.jpeg"
+                       Aspect="AspectFill"
+                       HeightRequest="280"
+                       WidthRequest="280"/>
+            </Frame>
+
+            <!-- İsim -->
+            <Label Text="Elif ATASEVEN"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+
+            <!-- Öğrenci Numarası -->
+            <Label Text="22010310015"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="{AppThemeBinding Light=#333333, Dark=#E0E0E0}"/>
+
+            <!-- Üniversite ve Bölüm -->
+            <Label Text="🎓 Bartın Üniversitesi"
+                   FontSize="18"
+                   HorizontalOptions="Center"
+                   TextColor="{AppThemeBinding Light=#666666, Dark=#9CA3AF}"/>
+            
+            <Label Text="💻 Bilgisayar Mühendisliği - 4. Sınıf"
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   TextColor="{AppThemeBinding Light=#666666, Dark=#9CA3AF}"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

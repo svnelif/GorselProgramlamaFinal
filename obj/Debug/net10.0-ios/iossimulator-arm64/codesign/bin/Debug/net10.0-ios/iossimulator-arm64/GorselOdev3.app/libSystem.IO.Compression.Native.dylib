@@ -1,0 +1,1 @@
+-v --force --timestamp=none --sign - /Users/svnelif/Desktop/GorselOdev3/bin/Debug/net10.0-ios/iossimulator-arm64/GorselOdev3.app/libSystem.IO.Compression.Native.dylib

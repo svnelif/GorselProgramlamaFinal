@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselOdev3.Exchange"
+             Title="Döviz Kurları"
+             BackgroundColor="{AppThemeBinding Light=#F0F4F8, Dark=#0f0f23}">
+
+    <RefreshView x:Name="refreshView" Refreshing="OnRefreshing" RefreshColor="#667eea">
+        <Grid RowDefinitions="Auto,*">
+            
+            <!-- Loading Overlay -->
+            <Grid x:Name="LoadingOverlay" Grid.RowSpan="2" IsVisible="False" BackgroundColor="#80000000" ZIndex="100">
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="15">
+                    <ActivityIndicator x:Name="LoadingIndicator" IsRunning="True" Color="#667eea" HeightRequest="60" WidthRequest="60"/>
+                    <Label Text="Kurlar yükleniyor..." TextColor="White" FontSize="16" FontAttributes="Bold" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Grid>
+
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="15" Spacing="10">
+
+                    <!-- Döviz Tablosu -->
+                    <Frame Padding="0" CornerRadius="10" HasShadow="True" BackgroundColor="{AppThemeBinding Light=White, Dark=#1a1a2e}">
+                        <VerticalStackLayout>
+                            <Grid ColumnDefinitions="2*,*,*,60,50" Padding="10" BackgroundColor="{AppThemeBinding Light=#667eea, Dark=#4338CA}">
+                                <Label Grid.Column="0" Text="Tür" TextColor="#FFA500" FontAttributes="Bold" FontSize="14"/>
+                                <Label Grid.Column="1" Text="Alış" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                                <Label Grid.Column="2" Text="Satış" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                                <Label Grid.Column="3" Text="Fark" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                                <Label Grid.Column="4" Text="Yön" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                            </Grid>
+                            
+                            <CollectionView x:Name="CurrencyCollectionView">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="2*,*,*,60,50" Padding="10" BackgroundColor="{AppThemeBinding Light=White, Dark=#1a1a2e}">
+                                            <Label Grid.Column="0" Text="{Binding Name}" FontSize="13" VerticalOptions="Center" TextColor="#FFA500"/>
+                                            <Label Grid.Column="1" Text="{Binding BuyRate, StringFormat='{0:F4}'}" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=#333333, Dark=#E5E7EB}"/>
+                                            <Label Grid.Column="2" Text="{Binding SellRate, StringFormat='{0:F4}'}" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=#333333, Dark=#E5E7EB}"/>
+                                            <Label Grid.Column="3" Text="{Binding Change}" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=#333333, Dark=#E5E7EB}"/>
+                                            <Label Grid.Column="4" Text="{Binding Arrow}" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{Binding ArrowColor}"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#667eea, Dark=#4338CA}" Margin="0,5"/>
+
+                    <!-- Altın Tablosu -->
+                    <Frame Padding="0" CornerRadius="10" HasShadow="True" BackgroundColor="{AppThemeBinding Light=White, Dark=#1a1a2e}">
+                        <VerticalStackLayout>
+                            <Grid ColumnDefinitions="2*,*,*,60,50" Padding="10" BackgroundColor="{AppThemeBinding Light=#667eea, Dark=#4338CA}">
+                                <Label Grid.Column="0" Text="Tür" TextColor="#FFA500" FontAttributes="Bold" FontSize="14"/>
+                                <Label Grid.Column="1" Text="Alış" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                                <Label Grid.Column="2" Text="Satış" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                                <Label Grid.Column="3" Text="Fark" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                                <Label Grid.Column="4" Text="Yön" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                            </Grid>
+                            
+                            <CollectionView x:Name="GoldCollectionView">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="2*,*,*,60,50" Padding="10" BackgroundColor="{AppThemeBinding Light=White, Dark=#1a1a2e}">
+                                            <Label Grid.Column="0" Text="{Binding Name}" FontSize="13" VerticalOptions="Center" TextColor="#FFA500"/>
+                                            <Label Grid.Column="1" Text="{Binding BuyRate, StringFormat='{0:F4}'}" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=#333333, Dark=#E5E7EB}"/>
+                                            <Label Grid.Column="2" Text="{Binding SellRate, StringFormat='{0:F4}'}" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=#333333, Dark=#E5E7EB}"/>
+                                            <Label Grid.Column="3" Text="{Binding Change}" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=#333333, Dark=#E5E7EB}"/>
+                                            <Label Grid.Column="4" Text="{Binding Arrow}" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{Binding ArrowColor}"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#667eea, Dark=#4338CA}" Margin="0,5"/>
+
+                    <!-- Kripto Tablosu -->
+                    <Frame Padding="0" CornerRadius="10" HasShadow="True" BackgroundColor="{AppThemeBinding Light=White, Dark=#1a1a2e}">
+                        <VerticalStackLayout>
+                            <Grid ColumnDefinitions="2*,*,*,60,50" Padding="10" BackgroundColor="{AppThemeBinding Light=#667eea, Dark=#4338CA}">
+                                <Label Grid.Column="0" Text="Tür" TextColor="#FFA500" FontAttributes="Bold" FontSize="14"/>
+                                <Label Grid.Column="1" Text="Alış" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                                <Label Grid.Column="2" Text="Satış" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                                <Label Grid.Column="3" Text="Fark" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                                <Label Grid.Column="4" Text="Yön" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                            </Grid>
+                            
+                            <CollectionView x:Name="CryptoCollectionView">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid ColumnDefinitions="2*,*,*,60,50" Padding="10" BackgroundColor="{AppThemeBinding Light=White, Dark=#1a1a2e}">
+                                            <Label Grid.Column="0" Text="{Binding Name}" FontSize="13" VerticalOptions="Center" TextColor="#FFA500"/>
+                                            <Label Grid.Column="1" Text="{Binding BuyRate, StringFormat='{0:F4}'}" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=#333333, Dark=#E5E7EB}"/>
+                                            <Label Grid.Column="2" Text="{Binding SellRate, StringFormat='{0:F4}'}" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=#333333, Dark=#E5E7EB}"/>
+                                            <Label Grid.Column="3" Text="{Binding Change}" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=#333333, Dark=#E5E7EB}"/>
+                                            <Label Grid.Column="4" Text="{Binding Arrow}" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{Binding ArrowColor}"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#667eea, Dark=#4338CA}" Margin="0,5"/>
+
+                    <!-- BIST 100 -->
+                    <Frame x:Name="BistFrame" Padding="0" CornerRadius="10" HasShadow="True" IsVisible="False" BackgroundColor="{AppThemeBinding Light=White, Dark=#1a1a2e}">
+                        <VerticalStackLayout>
+                            <Grid ColumnDefinitions="2*,*,*,60,50" Padding="10" BackgroundColor="{AppThemeBinding Light=#667eea, Dark=#4338CA}">
+                                <Label Grid.Column="0" Text="Tür" TextColor="#FFA500" FontAttributes="Bold" FontSize="14"/>
+                                <Label Grid.Column="1" Text="Alış" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                                <Label Grid.Column="2" Text="Satış" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                                <Label Grid.Column="3" Text="Fark" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                                <Label Grid.Column="4" Text="Yön" TextColor="#FFA500" FontAttributes="Bold" FontSize="14" HorizontalOptions="Center"/>
+                            </Grid>
+                            <Grid ColumnDefinitions="2*,*,*,60,50" Padding="10" BackgroundColor="{AppThemeBinding Light=White, Dark=#1a1a2e}">
+                                <Label x:Name="BistName" Grid.Column="0" Text="BIST 100" FontSize="13" TextColor="#FFA500"/>
+                                <Label x:Name="BistAlis" Grid.Column="1" FontSize="13" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#333333, Dark=#E5E7EB}"/>
+                                <Label x:Name="BistSatis" Grid.Column="2" FontSize="13" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#333333, Dark=#E5E7EB}"/>
+                                <Label x:Name="BistFark" Grid.Column="3" FontSize="13" HorizontalOptions="Center" TextColor="{AppThemeBinding Light=#333333, Dark=#E5E7EB}"/>
+                                <Label x:Name="BistArrow" Grid.Column="4" FontSize="16" HorizontalOptions="Center"/>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </RefreshView>
+</ContentPage>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselOdev3.TodoDetailPage"
+             Title="Görev Detayı"
+             BackgroundColor="#F0F4F8">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Task Info Card -->
+            <Frame BackgroundColor="White" 
+                   CornerRadius="16" 
+                   Padding="20"
+                   HasShadow="True"
+                   BorderColor="Transparent">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="📝 Görev Bilgileri" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="#1F2937"/>
+                    
+                    <BoxView HeightRequest="1" Color="#E5E7EB"/>
+                    
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Başlık" TextColor="#6B7280" FontSize="13"/>
+                        <Entry x:Name="TitleEntry"
+                               Text="{Binding Title}" 
+                               Placeholder="Görev başlığını girin..."
+                               FontSize="16"
+                               BackgroundColor="#F9FAFB"
+                               PlaceholderColor="#9CA3AF"/>
+                    </VerticalStackLayout>
+                    
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Detay" TextColor="#6B7280" FontSize="13"/>
+                        <Editor x:Name="DetailEditor"
+                                Text="{Binding Detail}" 
+                                Placeholder="Görev detayını girin..."
+                                HeightRequest="100"
+                                FontSize="14"
+                                BackgroundColor="#F9FAFB"
+                                PlaceholderColor="#9CA3AF"/>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Date & Time Card -->
+            <Frame BackgroundColor="White" 
+                   CornerRadius="16" 
+                   Padding="20"
+                   HasShadow="True"
+                   BorderColor="Transparent">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="📅 Tarih ve Saat" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="#1F2937"/>
+                    
+                    <BoxView HeightRequest="1" Color="#E5E7EB"/>
+                    
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                        <VerticalStackLayout Grid.Column="0" Spacing="8">
+                            <Label Text="Tarih" TextColor="#6B7280" FontSize="13"/>
+                            <DatePicker x:Name="TaskDatePicker"
+                                        Date="{Binding TaskDate}" 
+                                        MinimumDate="2024-01-01"
+                                        BackgroundColor="#F9FAFB"/>
+                        </VerticalStackLayout>
+                        
+                        <VerticalStackLayout Grid.Column="1" Spacing="8">
+                            <Label Text="Saat" TextColor="#6B7280" FontSize="13"/>
+                            <TimePicker x:Name="TaskTimePicker"
+                                        Time="{Binding TaskTime}"
+                                        BackgroundColor="#F9FAFB"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Status Card -->
+            <Frame BackgroundColor="White" 
+                   CornerRadius="16" 
+                   Padding="20"
+                   HasShadow="True"
+                   BorderColor="Transparent">
+                <Grid ColumnDefinitions="*,Auto">
+                    <HorizontalStackLayout Grid.Column="0" Spacing="12">
+                        <Label Text="✅" FontSize="20"/>
+                        <Label Text="Tamamlandı" 
+                               FontSize="18" 
+                               FontAttributes="Bold" 
+                               TextColor="#1F2937"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <Switch Grid.Column="1"
+                            IsToggled="{Binding IsCompleted}" 
+                            OnColor="#10B981"
+                            ThumbColor="White"/>
+                </Grid>
+            </Frame>
+
+            <!-- Action Buttons -->
+            <VerticalStackLayout Spacing="12">
+                <!-- Save Button (Her zaman görünür) -->
+                <Button x:Name="SaveButton"
+                        Text="💾 Kaydet"
+                        BackgroundColor="#6366F1"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        CornerRadius="12"
+                        HeightRequest="56"
+                        Clicked="OnSaveClicked"/>
+
+                <!-- Delete Button (Sadece düzenleme modunda görünür) -->
+                <Button x:Name="DeleteButton"
+                        Text="🗑️ Sil"
+                        BackgroundColor="#EF4444"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        CornerRadius="12"
+                        HeightRequest="56"
+                        Clicked="OnDeleteClicked"
+                        IsVisible="False"/>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselOdev3.TodoList"
+             Title="Yapılacaklar"
+             BackgroundColor="{AppThemeBinding Light=#F0F4F8, Dark=#1a1a2e}">
+
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="*,Auto" Padding="0,0,10,0">
+            <Label Grid.Column="0" Text="Yapılacaklar" FontSize="20" FontAttributes="Bold" TextColor="White" VerticalOptions="Center"/>
+            <Button Grid.Column="1" Text="🔄" FontSize="20" BackgroundColor="Transparent" TextColor="White" Clicked="OnTodoRefreshClicked" VerticalOptions="Center"/>
+        </Grid>
+    </Shell.TitleView>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16">
+        
+        <Frame Grid.Row="0" BackgroundColor="#6366F1" CornerRadius="16" Padding="20" HasShadow="True" BorderColor="Transparent" Margin="0,0,0,16">
+            <VerticalStackLayout>
+                <Label Text="📋 Görevlerim" FontSize="28" FontAttributes="Bold" TextColor="White"/>
+                <Label x:Name="TaskCountLabel" Text="0 görev" FontSize="14" TextColor="#E0E7FF"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <RefreshView Grid.Row="1" x:Name="TaskRefreshView" Refreshing="OnRefreshing">
+            <CollectionView x:Name="TaskCollectionView" SelectionMode="None" EmptyView="Henüz görev eklenmedi">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Sil" BackgroundColor="#EF4444" Clicked="OnDeleteClicked" CommandParameter="{Binding .}"/>
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <SwipeView.LeftItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Düzenle" BackgroundColor="#3B82F6" Clicked="OnEditClicked" CommandParameter="{Binding .}"/>
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+
+                            <Frame Margin="0,6" Padding="16" CornerRadius="12" HasShadow="True" BorderColor="Transparent" BackgroundColor="{AppThemeBinding Light=White, Dark=#16213e}">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnTaskTapped" CommandParameter="{Binding .}"/>
+                                </Frame.GestureRecognizers>
+                                
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                                    <CheckBox Grid.Column="0" IsChecked="{Binding IsCompleted}" CheckedChanged="OnTaskCheckedChanged" Color="#6366F1" VerticalOptions="Center"/>
+                                    
+                                    <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                        <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold" LineBreakMode="TailTruncation" TextColor="{AppThemeBinding Light=#1F2937, Dark=White}"/>
+                                        <Label Text="{Binding Detail}" FontSize="13" LineBreakMode="TailTruncation" MaxLines="2" TextColor="{AppThemeBinding Light=#6B7280, Dark=#9CA3AF}"/>
+                                        <HorizontalStackLayout Spacing="8">
+                                            <Label Text="📅" FontSize="12"/>
+                                            <Label Text="{Binding TaskDate, StringFormat='{0:dd MMM yyyy}'}" FontSize="12" TextColor="{AppThemeBinding Light=#9CA3AF, Dark=#6B7280}"/>
+                                            <Label Text="🕐" FontSize="12"/>
+                                            <Label Text="{Binding TaskTime, StringFormat='{0:hh\\:mm}'}" FontSize="12" TextColor="{AppThemeBinding Light=#9CA3AF, Dark=#6B7280}"/>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                    
+                                    <!-- Tamamlanma Durumu İkonu -->
+                                    <Frame Grid.Column="2" 
+                                           BackgroundColor="{Binding IsCompleted, Converter={StaticResource BoolToColorConverter}}" 
+                                           CornerRadius="20" 
+                                           WidthRequest="40" 
+                                           HeightRequest="40" 
+                                           Padding="0" 
+                                           HasShadow="False" 
+                                           VerticalOptions="Center">
+                                        <Label Text="{Binding IsCompleted, Converter={StaticResource BoolToIconConverter}}" 
+                                               FontSize="18" 
+                                               HorizontalOptions="Center" 
+                                               VerticalOptions="Center"/>
+                                    </Frame>
+                                    
+                                    <!-- Sil Butonu -->
+                                    <Button Grid.Column="3"
+                                            Text="🗑️"
+                                            FontSize="18"
+                                            BackgroundColor="#EF4444"
+                                            TextColor="White"
+                                            WidthRequest="50"
+                                            HeightRequest="50"
+                                            CornerRadius="25"
+                                            Clicked="OnDeleteButtonClicked"
+                                            CommandParameter="{Binding .}"
+                                            VerticalOptions="Center"/>
+                                </Grid>
+                            </Frame>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <Button Grid.Row="2" Text="➕ Yeni Görev Ekle" BackgroundColor="#6366F1" TextColor="White" FontAttributes="Bold" FontSize="16" CornerRadius="12" HeightRequest="56" Margin="0,16,0,0" Clicked="OnAddTaskClicked"/>
+    </Grid>
+</ContentPage>
